@@ -412,34 +412,23 @@
       line-height: 1.8;
     }
 
-    .logo-img {
-      object-fit: contain !important;
-      background: #fff;
-      padding: 20px;
-    }
-    .work-img { width:100%; height:100%; object-fit:cover; object-position:center top; display:block; transition: transform .5s cubic-bezier(.25,.8,.25,1), filter .4s; filter: grayscale(15%); }
-    .work-card:hover .work-img { transform: scale(1.08); filter: grayscale(0%); }
-    .social-portrait { object-fit: cover; object-position: center 20%; width: 100%; height: 100%; }
+    .work-img { width:100%; height:100%; object-fit:cover; object-position:center top; display:block; filter: grayscale(15%); }
     /* Logo cards: full image, no crop, padded on white card so the mark stays intact */
     .work-card.logo-card { background:#fff; }
     .work-card.logo-card .work-img {
       object-fit: contain;
       padding: clamp(20px,5%,40px);
       background:#fff;
-      transition: transform .5s cubic-bezier(.25,.8,.25,1);
       filter: none;
     }
-    .work-card.logo-card:hover .work-img { transform: scale(1.08); filter:none; }
     /* Variant for logos with their own dark/branded background — no white card forced */
     .work-card.logo-card-dark { background: var(--card); }
     .work-card.logo-card-dark .work-img {
       object-fit: contain;
       padding: clamp(16px,4%,32px);
       background: none;
-      transition: transform .5s cubic-bezier(.25,.8,.25,1);
       filter: none;
     }
-    .work-card.logo-card-dark:hover .work-img { transform: scale(1.08); filter:none; }
     /* Print-ready ads: scale to fit, never crop */
     .work-card.print-card .work-img {
       object-fit: contain;
@@ -447,9 +436,9 @@
       padding: clamp(10px,2.5%,24px);
       background: var(--card);
       filter: none;
-      transition: transform .5s cubic-bezier(.25,.8,.25,1);
     }
-    .work-card.print-card:hover .work-img { transform: scale(1.05); filter:none; }
+
+
     .work-overlay {
       position:absolute; inset:0;
       background: linear-gradient(to top, rgba(0,0,0,.95) 0%, transparent 60%);
@@ -689,7 +678,64 @@
     }
     .show-all-btn:hover { background:var(--white); color:var(--black); border-color:var(--white); }
     @media (max-width:599px) { .show-all-btn { display:block; } }
-  </style>
+  
+    .work-card:has(> .work-img) .work-overlay {
+      opacity: 1;
+      padding-right: 78px;
+    }
+    .artwork-button {
+      padding: 8px 12px;
+      border: 1px solid #777;
+      background: var(--card);
+      color: var(--white);
+      font: inherit;
+      font-size: .65rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      transition: background .2s ease, color .2s ease;
+    }
+    .artwork-button:hover,
+    .artwork-button:focus-visible {
+      background: var(--white);
+      color: var(--black);
+    }
+    .artwork-view {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+    }
+    .artwork-dialog {
+      width: max-content;
+      max-width: min(94vw, 1050px);
+      max-height: 94dvh;
+      margin: auto;
+      padding: 14px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--white);
+    }
+    .artwork-dialog::backdrop { background: rgba(0, 0, 0, .84); }
+    .artwork-dialog[open] { animation: artwork-appear .22s ease-out; }
+    @keyframes artwork-appear {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .artwork-dialog header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+    .artwork-dialog img {
+      display: block;
+      max-width: 100%;
+      max-height: 76dvh;
+      margin: auto;
+      object-fit: contain;
+    }
+    .artwork-dialog .artwork-button { cursor: pointer; }
+</style>
 </head>
 <body>
 
@@ -956,6 +1002,16 @@
   </div>
 </footer>
 
+<dialog class="artwork-dialog" id="artworkDialog" aria-labelledby="artworkTitle">
+  <header>
+    <h2 class="ov-title" id="artworkTitle">Artwork</h2>
+    <form method="dialog">
+      <button class="artwork-button" autofocus>Close</button>
+    </form>
+  </header>
+  <img id="artworkImage" alt="">
+</dialog>
+
 <script>
   /* ── CUSTOM CURSOR ── */
   const cur = document.getElementById('cursor');
@@ -977,22 +1033,21 @@
     });
   }
 
-  /* ── HAMBURGER MENU ── */
-  const ham   = document.getElementById('hamburger');
-  const mob   = document.getElementById('mobileMenu');
-  const body  = document.body;
+  /* Mobile navigation */
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
 
-  ham.addEventListener('click',()=>{
-    const open = mob.classList.toggle('open');
-    ham.classList.toggle('open', open);
-    body.style.overflow = open ? 'hidden' : '';
+  function setMobileMenuOpen(isOpen) {
+    mobileMenu.classList.toggle('open', isOpen);
+    hamburger.classList.toggle('open', isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  }
+
+  hamburger.addEventListener('click', () => {
+    setMobileMenuOpen(!mobileMenu.classList.contains('open'));
   });
-  document.querySelectorAll('.mob-link').forEach(a=>{
-    a.addEventListener('click',()=>{
-      mob.classList.remove('open');
-      ham.classList.remove('open');
-      body.style.overflow='';
-    });
+  document.querySelectorAll('.mob-link').forEach(link => {
+    link.addEventListener('click', () => setMobileMenuOpen(false));
   });
 
   /* ── NAV SCROLL BACKGROUND ── */
@@ -1007,32 +1062,65 @@
   },{threshold:.08, rootMargin:'0px 0px -40px 0px'});
   document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 
-  /* ── WORK FILTER ── */
-  let mobileShowAll = false;
-  document.querySelectorAll('.filter-btn').forEach(btn=>{
-    btn.addEventListener('click',()=>{
-      document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
-      btn.classList.add('active');
-      const f = btn.dataset.filter;
-      document.querySelectorAll('.work-card').forEach(card=>{
-        card.classList.toggle('hidden', f!=='all' && card.dataset.category!==f);
+  /* Work filters and mobile gallery */
+  const workGrid = document.getElementById('workGrid');
+  const showAllButton = document.getElementById('showAllBtn');
+  const filterButtons = document.querySelectorAll('.filter-btn');
+
+  function updateShowAllLabel(isExpanded) {
+    showAllButton.textContent = isExpanded ? 'Show Less' : 'Show All Work';
+  }
+
+  filterButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      const category = button.dataset.filter;
+      filterButtons.forEach(filterButton => {
+        filterButton.classList.toggle('active', filterButton === button);
       });
-      // reset mobile show-all when filtering
-      mobileShowAll = false;
-      document.getElementById('workGrid').classList.remove('show-all');
-      document.getElementById('showAllBtn').textContent = 'Show All Work';
+      workGrid.querySelectorAll('.work-card').forEach(card => {
+        card.classList.toggle('hidden', category !== 'all' && card.dataset.category !== category);
+      });
+      workGrid.classList.remove('show-all');
+      updateShowAllLabel(false);
     });
   });
 
-  /* ── MOBILE SHOW ALL ── */
-  const showAllBtn = document.getElementById('showAllBtn');
-  const workGridEl = document.getElementById('workGrid');
-  showAllBtn.addEventListener('click',()=>{
-    mobileShowAll = !mobileShowAll;
-    workGridEl.classList.toggle('show-all', mobileShowAll);
-    showAllBtn.textContent = mobileShowAll ? 'Show Less' : 'Show All Work';
+  showAllButton.addEventListener('click', () => {
+    updateShowAllLabel(workGrid.classList.toggle('show-all'));
   });
 
+  /* Artwork viewer */
+  const artworkDialog = document.getElementById('artworkDialog');
+  const artworkTitle = document.getElementById('artworkTitle');
+  const artworkImage = document.getElementById('artworkImage');
+
+  document.querySelectorAll('.work-card > .work-img').forEach(image => {
+    const overlay = image.parentElement.querySelector('.work-overlay');
+    const title = overlay.querySelector('.ov-title').textContent.trim();
+    const viewButton = document.createElement('button');
+    viewButton.type = 'button';
+    viewButton.className = 'artwork-button artwork-view';
+    viewButton.textContent = 'View';
+    viewButton.setAttribute('aria-label', 'View ' + title);
+    viewButton.setAttribute('aria-haspopup', 'dialog');
+    overlay.append(viewButton);
+
+    viewButton.addEventListener('click', () => {
+      artworkTitle.textContent = title;
+      artworkImage.alt = image.alt;
+      artworkImage.src = image.currentSrc || image.src;
+      artworkDialog.showModal();
+    });
+  });
+
+  artworkDialog.addEventListener('click', event => {
+    if (event.target !== artworkDialog) return;
+    const bounds = artworkDialog.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right ||
+        event.clientY < bounds.top || event.clientY > bounds.bottom) {
+      artworkDialog.close();
+    }
+  });
   /* ── NAV ACTIVE STATE ── */
   const navLinks = document.querySelectorAll('.nav-links a');
   window.addEventListener('scroll',()=>{
