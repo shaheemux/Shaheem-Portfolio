@@ -14,7 +14,7 @@
     if(show){ d.classList.add('intro-lock','intro-hold'); window.__introHold=true; setTimeout(function(){ d.classList.remove('intro-lock','intro-hold'); },14000); }
   })();
   </script>
-  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwMDAiLz48dGV4dCB4PSIzMiIgeT0iNDMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLCdUaW1lcyBOZXcgUm9tYW4nLHNlcmlmIiBmb250LXdlaWdodD0iNzAwIiBmb250LXNpemU9IjMwIiBsZXR0ZXItc3BhY2luZz0iMSIgZmlsbD0iI2ZmZiI+U1M8L3RleHQ+PC9zdmc+" />
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwMDAiLz48dGV4dCB4PSIzMiIgeT0iNDMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLCdUaW1lcyBOZXcgUm9tYW4nLHNlcmlmIiBmb250LXdlaWdodD0iNzAwIiBmb250LXNpemU9IjMwIiBsZXR0ZXItc3BhY2luZz0iMSIgZmlsbD0iI2ZmZiI+U1M8L3RleHQ+PC9zdmc+" type="image/svg+xml" />
   
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Shaheem Salie | Brand &amp; Graphic Designer" />
@@ -1097,6 +1097,21 @@
       object-fit: contain;
     }
     .artwork-dialog .artwork-button { cursor: pointer; }
+
+    /* ── CAROUSEL CAPTION: solid strip under the artwork ── */
+    html body .work-grid.carousel { --cap:86px; --cap-bg:#0d0d0d; --cap-line:rgba(255,255,255,.14); --cap-ink:#fff; --cap-sub:#a3a3a3; }
+    html[data-design="studio"] body .work-grid.carousel { --cap-bg:#fff; --cap-line:#dcd7cb; --cap-ink:#141414; --cap-sub:#6b675e; }
+    html body .work-grid.carousel .work-card { will-change:auto; overflow:hidden; }
+    html body .work-grid.carousel .work-card .work-img { padding:18px 18px calc(var(--cap) + 18px) !important; }
+    html body .work-grid.carousel .work-card .work-overlay { inset:auto 0 0 0 !important; height:var(--cap); box-sizing:border-box; margin:0; padding:0 112px 0 20px !important; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:7px;
+      background:var(--cap-bg) !important; border:0 !important; border-top:1px solid var(--cap-line) !important; border-radius:0 !important; box-shadow:none !important;
+      -webkit-backdrop-filter:none !important; backdrop-filter:none !important; transform:none !important; transition:opacity .35s ease !important; }
+    html body .work-grid.carousel .work-card .ov-cat { margin:0; font:500 11px/1 'Inter',sans-serif; letter-spacing:.08em; text-transform:none; color:var(--cap-sub) !important; }
+    html body .work-grid.carousel .work-card .ov-title { margin:0; font:600 16px/1.25 'Inter',sans-serif; letter-spacing:-.005em; color:var(--cap-ink) !important; text-shadow:none; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
+    html body .work-grid.carousel .work-card .artwork-view { position:absolute; right:20px; left:auto; top:50%; bottom:auto; transform:translateY(-50%); margin:0; min-width:0; min-height:40px; padding:0 18px; background:var(--cap-ink); color:var(--cap-bg); border:0; border-radius:0; font:600 13px/1 'Inter',sans-serif; letter-spacing:0; text-transform:none; transition:opacity .2s; }
+    html[data-design="studio"] body .work-grid.carousel .work-card .artwork-view { border-radius:20px; }
+    html body .work-grid.carousel .work-card .artwork-view:hover, html body .work-grid.carousel .work-card .artwork-view:focus-visible { opacity:.8; background:var(--cap-ink); color:var(--cap-bg); }
+    @media (max-width:599px) { html body .work-grid.carousel { --cap:96px; --cw:min(300px,78vw); } html body .work-grid.carousel .work-card .ov-title { -webkit-line-clamp:3; } html body .work-grid.carousel .work-card .work-overlay { padding:0 82px 0 14px !important; gap:5px; } html body .work-grid.carousel .work-card .ov-title { font-size:14px; } html body .work-grid.carousel .work-card .artwork-view { right:12px; padding:0 13px; } html body .work-grid.carousel .work-card .work-img { padding:12px 12px calc(var(--cap) + 12px) !important; } }
 </style>
 </head>
 <body>
@@ -1870,13 +1885,14 @@
     vis=all.filter(function(c){ return !c.classList.contains('hidden'); });
     var n=vis.length; if(!n){ count.textContent=''; return; }
     if(cur>=n) cur=0;
-    var cw=vis[0].offsetWidth||320;
+    grid.style.removeProperty('--cw'); var cw=vis[0].offsetWidth||320;
+    cw=2*Math.round(cw/2); grid.style.setProperty('--cw',cw+'px'); /* whole pixels keep the text sharp */
     vis.forEach(function(c,i){
       var d=i-cur; if(n>1){ d=((d+n/2)%n+n)%n-n/2; if(d<-n/2+.001) d+=0; }
       var a=Math.abs(d), sg=d<0?-1:1, far=a>3.01;
       var x=a<.5?0:sg*(cw*.62+(a-1)*cw*.36);
-      var z=-a*150+(a<.5?70:0), ry=a<.5?0:-sg*Math.min(42,30+a*4), sc=Math.max(.55,1-a*.1);
-      c.style.transform='translate3d('+x.toFixed(1)+'px,0,'+z.toFixed(1)+'px) rotateY('+ry+'deg) scale('+sc.toFixed(3)+')';
+      var z=-a*150, ry=a<.5?0:-sg*Math.min(42,30+a*4), sc=Math.max(.55,1-a*.1);
+      c.style.transform=a<.5?'none':'translate3d('+x.toFixed(1)+'px,0,'+z.toFixed(1)+'px) rotateY('+ry+'deg) scale('+sc.toFixed(3)+')';
       c.style.opacity=far?0:(a<.5?1:Math.max(.25,1-a*.28)).toFixed(2);
       c.style.filter=a<.5?'none':'brightness('+Math.max(.35,1-a*.2).toFixed(2)+') blur('+(a*.8).toFixed(1)+'px)';
       c.style.zIndex=String(100-Math.round(a*10));
