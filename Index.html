@@ -692,7 +692,7 @@
     html[data-design="studio"] .hero-name .outline { color:var(--accent); -webkit-text-stroke:0; display:block; }
     html[data-design="studio"] .hero-rule, html[data-design="studio"] .hero-bg-text, html[data-design="studio"] .scroll-hint { display:none; }
     html[data-design="studio"] .hero-tagline { grid-area:tag; max-width:520px; font-size:clamp(.95rem,1.5vw,1.2rem); color:var(--g300); line-height:1.6; font-weight:400; }
-    html[data-design="studio"] .hero-actions { grid-area:act; justify-self:end; align-self:end; }
+    html[data-design="studio"] .hero-actions { grid-area:act; justify-self:start; gap:20px; margin-top:0; }
     html[data-design="studio"] .hero-cta { background:#141414; color:#efece5; padding:16px 28px; border-radius:999px; border:none; letter-spacing:.12em; }
     /* sections */
     html[data-design="studio"] .section { border-top:none; }
@@ -1115,26 +1115,47 @@
 
     /* ── BUTTON HOVER: colour rises in and eases back out ──
        --btn and --ink are the resting colours, --fill and --fill-ink the hover colours. */
-    :is(.hero-cta, .cf-submit, .filter-btn, .nav-links a, a.info-row, .car-btn, .artwork-view, .artwork-button, .btn-fx) {
+    :is(.hero-cta, .availability, .cf-submit, .filter-btn, .nav-links a, a.info-row, .car-btn, .artwork-view, .artwork-button, .btn-fx) {
       --btn:#141414; --ink:#efece5; --fill:#ff4a1c; --fill-ink:#fff; --ease:cubic-bezier(.65,0,.35,1);
       background-color:var(--btn) !important; color:var(--ink) !important;
       background-image:linear-gradient(var(--fill), var(--fill)) !important; background-repeat:no-repeat !important; background-position:50% 100% !important; background-size:100% 0% !important;
       transition:background-size .45s var(--ease), background-color .45s var(--ease), color .16s linear .14s, border-color .45s var(--ease), translate .45s var(--ease), scale .2s ease, gap .45s var(--ease) !important;
     }
+    .availability.availability.availability { --btn:#141414; --ink:#fff; }
+    .hero-cta.hero-cta.hero-cta { --btn:transparent; --ink:#141414; }
     .cf-submit.cf-submit.cf-submit { --btn:#ff4a1c; --ink:#141414; --fill:#141414; --fill-ink:#efece5; }
     :is(.filter-btn, .car-btn, a.info-row, .btn-light, .x .x) { --btn:#fff; --ink:#141414; }
     .nav-links.nav-links a { --btn:transparent; --ink:#4b4841; }
     :is(.filter-btn, .nav-links a).active.active { --btn:#141414; --ink:#efece5; }
     @media (hover:hover) {
-      :is(.hero-cta, .cf-submit, .filter-btn, .nav-links a, a.info-row, .car-btn, .artwork-view, .artwork-button, .btn-fx):hover { background-size:100% 101% !important; color:var(--fill-ink) !important; outline:none; opacity:1 !important; }
-      :is(.hero-cta, .cf-submit, .filter-btn, .car-btn, .btn-light, a.info-row):hover { translate:0 -3px; border-color:var(--fill) !important; }
+      :is(.hero-cta, .availability, .cf-submit, .filter-btn, .nav-links a, a.info-row, .car-btn, .artwork-view, .artwork-button, .btn-fx):hover { background-size:100% 101% !important; color:var(--fill-ink) !important; outline:none; opacity:1 !important; }
+      :is(.hero-cta, .availability, .cf-submit, .filter-btn, .car-btn, .btn-light, a.info-row):hover { translate:0 -3px; border-color:var(--fill) !important; }
       a.info-row:hover { transform:none !important; }
     }
-    :is(.hero-cta, .cf-submit, .filter-btn, .nav-links a, a.info-row, .car-btn, .artwork-view, .artwork-button, .btn-fx):focus-visible { background-size:100% 101% !important; color:var(--fill-ink) !important; outline:2px solid #141414 !important; outline-offset:3px; }
-    :is(.hero-cta, .cf-submit, .filter-btn, .car-btn, .artwork-view, .artwork-button, .btn-fx):active { scale:.95; }
+    :is(.hero-cta, .availability, .cf-submit, .filter-btn, .nav-links a, a.info-row, .car-btn, .artwork-view, .artwork-button, .btn-fx):focus-visible { background-size:100% 101% !important; color:var(--fill-ink) !important; outline:2px solid #141414 !important; outline-offset:3px; }
+    :is(.hero-cta, .availability, .cf-submit, .filter-btn, .car-btn, .artwork-view, .artwork-button, .btn-fx):active { scale:.95; }
     a.info-row :is(.info-label, .info-value) { transition:color .14s linear .1s; }
     a.info-row:is(:hover, :focus-visible) .info-label { transition-delay:.24s; }
     html[data-design="studio"] a.info-row:is(:hover, :focus-visible) :is(.info-label, .info-value) { color:#fff; }
+
+    /* ── HOME: heading, tagline and buttons as one block ── */
+    html[data-design="studio"] .hero { --block:560px; grid-template-columns:1fr; grid-template-areas:"eye" "name" "tag" "act"; row-gap:20px; }
+    html[data-design="studio"] .hero-name { margin-left:-.045em; } /* lines the S up with the text below */
+    html[data-design="studio"] .hero-tagline { max-width:var(--block); }
+    html[data-design="studio"] .hero-actions { display:grid; grid-template-columns:1fr 1.75fr; gap:12px; width:min(100%,var(--block)); padding-top:8px; align-items:stretch; }
+    html[data-design="studio"] .hero-actions a { display:flex; align-items:center; justify-content:center; gap:10px; min-height:60px; padding:0 18px; border:0; border-radius:999px; font-size:.78rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; text-decoration:none; white-space:nowrap; }
+    html[data-design="studio"] .hero-actions a.availability { font-size:.92rem; font-weight:800; letter-spacing:.02em; }
+    html[data-design="studio"] .hero-actions a.hero-cta { border:2px solid #141414; }
+    html[data-design="studio"] .availability .dot-green { width:10px; height:10px; background:#ff4a1c; transition:background-color .16s linear .14s; animation:livePulse 2s ease-out infinite; }
+    @media (prefers-reduced-motion:reduce) { html[data-design="studio"] .availability .dot-green { animation:none; } }
+    @keyframes livePulse { 0% { box-shadow:0 0 0 0 rgba(255,74,28,.8); } 70%, 100% { box-shadow:0 0 0 9px rgba(255,74,28,0); } }
+    @media (min-width:900px) { /* scales with screen height so the buttons stay in view */
+      html[data-design="studio"] .hero { padding-top:clamp(100px,16svh,160px); }
+      html[data-design="studio"] .hero-name { font-size:clamp(3.4rem,min(14.5vw,22svh),15rem); }
+    }
+    html[data-design="studio"] .availability:focus-visible .dot-green { background:#fff; }
+    @media (hover:hover) { html[data-design="studio"] .availability:hover .dot-green { background:#fff; } }
+    @media (max-width:599px) { html[data-design="studio"] .hero-actions { grid-template-columns:1fr; } }
 
     /* ── CAPABILITIES CARDS: same orange rise as the buttons ── */
     html[data-design="studio"] .skill-cell {
@@ -1200,10 +1221,10 @@
   <p class="hero-tagline">Digital Graphic &amp; Content Designer crafting branded marketing assets across social media, print, and brand identity systems.</p>
   <div class="hero-actions">
     <a class="hero-cta" href="#work">View Work →</a>
-    <div class="availability">
+    <a class="availability" href="#contact">
       <span class="dot-green"></span>
       Available for freelance
-    </div>
+    </a>
   </div>
   <div class="hero-bg-text" aria-hidden="true">SS</div>
   <div class="scroll-hint" aria-hidden="true">
