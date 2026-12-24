@@ -1,13 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-design="studio">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Portfolio of Shaheem Salie, a brand and graphic designer in Cape Town. Social media design, logos, flyers and print ready artwork, with IT support experience." />
-  <meta name="theme-color" content="#000000" />
+  <meta name="theme-color" content="#efece5" />
   <script>
-  (function(){var d=document.documentElement,s=null;try{s=localStorage.getItem('ss-design');}catch(e){}
-    if(s==='studio') d.setAttribute('data-design','studio');
+  (function(){var d=document.documentElement;
     var show=true;
     try{ if(sessionStorage.getItem('ss-intro') && !/[?&]intro\b/.test(location.search)) show=false; }catch(e){}
     try{ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) show=false; }catch(e){}
@@ -52,7 +51,6 @@
     /* ── CUSTOM CURSOR (desktop only) ── */
     .cursor, .cursor-ring { display: none; }
     @media (pointer: fine) {
-      body { cursor: none; }
       .cursor {
         display: block;
         position: fixed;
@@ -77,7 +75,6 @@
       }
       .cursor.hover  { width: 6px; height: 6px; }
       .cursor-ring.hover { width: 50px; height: 50px; border-color: var(--white); }
-      a, button, .work-card, .filter-btn { cursor: none; }
     }
 
     /* ── NAV ── */
@@ -664,14 +661,12 @@
     html[data-design="studio"] #intro-ring { border-color:#ff4a1c; }
     @media (max-width:520px){ #intro .ld-stage { transform:scale(.8); } #intro .ld-label { display:none; } }
 
-    /* ── DESIGN SWITCH: Classic (default) / Studio ── */
+    /* ── STUDIO DESIGN ── */
     html[data-design="studio"] {
       --black:#efece5; --white:#141414; --g300:#3b3a37; --g500:#6b675f; --g700:#9a958a;
       --g900:#e3dfd5; --card:#e6e2d8; --border:#d2cdc0; --accent:#ff4a1c;
     }
     html[data-design="studio"] body { counter-reset:sec; }
-    html[data-design="studio"] .cursor, html[data-design="studio"] .cursor-ring { display:none !important; }
-    html[data-design="studio"] body, html[data-design="studio"] a, html[data-design="studio"] button, html[data-design="studio"] .work-card { cursor:auto !important; }
     html[data-design="studio"] .section-eyebrow, html[data-design="studio"] .hero-eyebrow, html[data-design="studio"] .tl-year, html[data-design="studio"] .tl-type, html[data-design="studio"] .info-label, html[data-design="studio"] .filter-btn, html[data-design="studio"] .stat-lbl {
       font-family:ui-monospace,'SF Mono','Cascadia Mono',Menlo,Consolas,monospace; letter-spacing:.08em;
     }
@@ -744,8 +739,6 @@
     /* capabilities + tools */
     html[data-design="studio"] .skills-grid { border:none; gap:14px; }
     html[data-design="studio"] .skill-cell { border:1px solid var(--border); border-radius:24px; background:#fff; transition:background .3s, transform .3s; }
-    html[data-design="studio"] .skill-cell:hover { background:var(--accent); transform:translateY(-4px); }
-    html[data-design="studio"] .skill-cell:hover .skill-tools { color:#141414; }
     html[data-design="studio"] .skill-name { font-family:'Inter',sans-serif; font-weight:800; letter-spacing:-.03em; font-size:clamp(1.05rem,1.5vw,1.3rem); }
     html[data-design="studio"] .tools-grid { border:none; gap:14px; }
     html[data-design="studio"] .tool-cell { border:1px solid var(--border); border-radius:24px; background:#fff; color:#141414; }
@@ -827,22 +820,11 @@
     html[data-design="studio"] .availability { color:var(--g300); border-color:var(--g700); border-radius:999px; padding:10px 18px; }
     /* switch button + fade */
     body { transition: opacity .18s ease; }
-    html.switching body { opacity:0; }
     body, .section, nav, .tool-cell, .skill-cell, .work-card { transition: background-color .5s ease, color .5s ease, border-color .5s ease; }
     .nav-right { display:flex; align-items:center; gap:32px; margin-left:auto; }
     @media (max-width:899px){ nav { gap:14px; } }
-    .theme-toggle {
-      display:inline-flex; align-items:center; gap:10px; background:none; border:1px solid var(--g700); color:var(--g300);
-      font-family:'Inter',sans-serif; font-size:.62rem; font-weight:500; letter-spacing:.22em; text-transform:uppercase;
-      padding:9px 14px; cursor:pointer; white-space:nowrap; transition:background .25s, color .25s, border-color .25s;
-    }
-    .theme-toggle:hover, .theme-toggle:focus-visible { background:var(--white); border-color:var(--white); color:var(--black); outline:none; }
-    .theme-ico { flex:none; }
     html[data-design="studio"] .nav-right { gap:8px; }
-    html[data-design="studio"] .theme-toggle { background:var(--accent); border-color:var(--accent); color:#141414; border-radius:999px; padding:11px 18px; font-size:.64rem; letter-spacing:.14em; }
-    html[data-design="studio"] .theme-toggle:hover, html[data-design="studio"] .theme-toggle:focus-visible { background:#141414; border-color:#141414; color:#efece5; }
     @media (max-width:899px){ .nav-right { gap:14px; } }
-    @media (max-width:599px){ .theme-label { display:none; } .theme-toggle { padding:10px 12px; } html[data-design="studio"] .theme-toggle { padding:10px 13px; } }
 
     /* ── SKILLS ── */
     .skills-grid {
@@ -856,7 +838,6 @@
       border-bottom:1px solid var(--border);
       transition:background .3s;
     }
-    .skill-cell:hover { background:var(--g900); }
     .skill-name { font-family:'Playfair Display',serif; font-size:clamp(.9rem,1.2vw,1rem); font-weight:700; margin-bottom:8px; }
     .skill-tools { font-size:.7rem; line-height:1.8; color:var(--g500); }
 
@@ -1112,6 +1093,63 @@
     html[data-design="studio"] body .work-grid.carousel .work-card .artwork-view { border-radius:20px; }
     html body .work-grid.carousel .work-card .artwork-view:hover, html body .work-grid.carousel .work-card .artwork-view:focus-visible { opacity:.8; background:var(--cap-ink); color:var(--cap-bg); }
     @media (max-width:599px) { html body .work-grid.carousel { --cap:96px; --cw:min(300px,78vw); } html body .work-grid.carousel .work-card .ov-title { -webkit-line-clamp:3; } html body .work-grid.carousel .work-card .work-overlay { padding:0 82px 0 14px !important; gap:5px; } html body .work-grid.carousel .work-card .ov-title { font-size:14px; } html body .work-grid.carousel .work-card .artwork-view { right:12px; padding:0 13px; } html body .work-grid.carousel .work-card .work-img { padding:12px 12px calc(var(--cap) + 12px) !important; } }
+
+    html[data-design="studio"] .mobile-menu a { font-family:'Inter',sans-serif; font-weight:800; letter-spacing:-.04em; }
+    .wf-nav b, .wf-h { font-family:'Inter',sans-serif; font-weight:800; letter-spacing:-.05em; } .wf-h em { font-style:normal; font-weight:800; }
+    .wf-light .wf-body { background:#efece5; color:#141414; } .wf-light .wf-p i, .wf-light .wf-nav span i { background:#c9c3b5; } .wf-light .wf-tiles i { background:#e0dbcf; border-color:#d3cdbf; }
+
+    /* ── CURSOR: dot and trailing ring (mouse only, once page script is running) ── */
+    .cursor, .cursor-ring { opacity:0; }
+    @media (hover:hover) and (pointer:fine) {
+      html.has-cursor .cursor, html.has-cursor .cursor-ring { display:block; transition:width .3s ease, height .3s ease, opacity .25s ease, background-color .3s ease; }
+      html.has-cursor .cursor { background:#141414; box-shadow:0 0 0 1px #efece5; mix-blend-mode:normal; }
+      html.has-cursor .cursor-ring { border:1.5px solid #141414; box-shadow:0 0 0 1px rgba(239,236,229,.75); mix-blend-mode:normal; }
+      html.has-cursor.cursor-on .cursor, html.has-cursor.cursor-on .cursor-ring { opacity:1; }
+      html.has-cursor .cursor-ring.hover { width:50px; height:50px; }
+      html.has-cursor body, html.has-cursor body * { cursor:none !important; }
+      html.has-cursor body :is(input, textarea) { cursor:text !important; }
+      html.has-cursor body dialog, html.has-cursor body dialog * { cursor:auto !important; }
+      html.has-cursor body dialog button { cursor:pointer !important; }
+      html.intro-lock body, html.intro-lock body * { cursor:auto !important; }
+    }
+
+    /* ── BUTTON HOVER: colour rises in and eases back out ──
+       --btn and --ink are the resting colours, --fill and --fill-ink the hover colours. */
+    :is(.hero-cta, .cf-submit, .filter-btn, .nav-links a, a.info-row, .car-btn, .artwork-view, .artwork-button, .btn-fx) {
+      --btn:#141414; --ink:#efece5; --fill:#ff4a1c; --fill-ink:#fff; --ease:cubic-bezier(.65,0,.35,1);
+      background-color:var(--btn) !important; color:var(--ink) !important;
+      background-image:linear-gradient(var(--fill), var(--fill)) !important; background-repeat:no-repeat !important; background-position:50% 100% !important; background-size:100% 0% !important;
+      transition:background-size .45s var(--ease), background-color .45s var(--ease), color .16s linear .14s, border-color .45s var(--ease), translate .45s var(--ease), scale .2s ease, gap .45s var(--ease) !important;
+    }
+    .cf-submit.cf-submit.cf-submit { --btn:#ff4a1c; --ink:#141414; --fill:#141414; --fill-ink:#efece5; }
+    :is(.filter-btn, .car-btn, a.info-row, .btn-light, .x .x) { --btn:#fff; --ink:#141414; }
+    .nav-links.nav-links a { --btn:transparent; --ink:#4b4841; }
+    :is(.filter-btn, .nav-links a).active.active { --btn:#141414; --ink:#efece5; }
+    @media (hover:hover) {
+      :is(.hero-cta, .cf-submit, .filter-btn, .nav-links a, a.info-row, .car-btn, .artwork-view, .artwork-button, .btn-fx):hover { background-size:100% 101% !important; color:var(--fill-ink) !important; outline:none; opacity:1 !important; }
+      :is(.hero-cta, .cf-submit, .filter-btn, .car-btn, .btn-light, a.info-row):hover { translate:0 -3px; border-color:var(--fill) !important; }
+      a.info-row:hover { transform:none !important; }
+    }
+    :is(.hero-cta, .cf-submit, .filter-btn, .nav-links a, a.info-row, .car-btn, .artwork-view, .artwork-button, .btn-fx):focus-visible { background-size:100% 101% !important; color:var(--fill-ink) !important; outline:2px solid #141414 !important; outline-offset:3px; }
+    :is(.hero-cta, .cf-submit, .filter-btn, .car-btn, .artwork-view, .artwork-button, .btn-fx):active { scale:.95; }
+    a.info-row :is(.info-label, .info-value) { transition:color .14s linear .1s; }
+    a.info-row:is(:hover, :focus-visible) .info-label { transition-delay:.24s; }
+    html[data-design="studio"] a.info-row:is(:hover, :focus-visible) :is(.info-label, .info-value) { color:#fff; }
+
+    /* ── CAPABILITIES CARDS: same orange rise as the buttons ── */
+    html[data-design="studio"] .skill-cell {
+      background:#fff linear-gradient(#ff4a1c, #ff4a1c) no-repeat 50% 100% / 100% 0%;
+      transition:background-size .5s cubic-bezier(.65,0,.35,1), border-color .5s cubic-bezier(.65,0,.35,1), translate .5s cubic-bezier(.65,0,.35,1), opacity .85s ease, transform .85s ease;
+    }
+    html[data-design="studio"] .skill-name { transition:color .14s linear .08s; }
+    html[data-design="studio"] .skill-tools { transition:color .14s linear .18s; }
+    @media (hover:hover) {
+      html[data-design="studio"] .skill-cell:hover { background-size:100% 101%; border-color:#ff4a1c; translate:0 -4px; }
+      html[data-design="studio"] .skill-cell:hover .skill-name { color:#fff; transition-delay:.26s; }
+      html[data-design="studio"] .skill-cell:hover .skill-tools { color:#fff; }
+    }
+
+
 </style>
 </head>
 <body>
@@ -1136,9 +1174,6 @@
     <li><a href="#journey">Journey</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
-  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch portfolio layout" aria-pressed="false">
-    <svg class="theme-ico" width="13" height="13" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="0" y="0" width="5" height="12"/><rect x="7" y="0" width="5" height="5"/><rect x="7" y="7" width="5" height="5"/></svg><span class="theme-label" id="themeLabel">Studio layout</span>
-  </button>
   </div>
   <button class="hamburger" id="hamburger" aria-label="Toggle menu">
     <span></span><span></span><span></span>
@@ -1149,6 +1184,7 @@
 <div class="mobile-menu" id="mobileMenu">
   <a href="#about"   class="mob-link">About</a>
   <a href="#work"    class="mob-link">Work</a>
+  <a href="#websites"    class="mob-link">Websites</a>
   <a href="#journey" class="mob-link">Journey</a>
   <a href="#contact" class="mob-link">Contact</a>
 </div>
@@ -1476,12 +1512,12 @@
   <div class="web-grid">
     <article class="web-card reveal">
       <a class="web-shot" href="https://shaheemsalie-portfolio.netlify.app/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-        <div class="wf" style="--wf-ac:#fff"><div class="wf-bar"><i></i><i></i><i></i><span class="wf-url">shaheemsalie-portfolio.netlify.app</span></div><div class="wf-body"><div class="wf-nav"><b>SS</b><span><i></i><i></i><i></i></span></div><div class="wf-h">Shaheem <em>Salie</em></div><div class="wf-p"><i></i><i></i></div><span class="wf-btn">VIEW WORK</span><div class="wf-tiles"><i></i><i></i><i></i></div></div></div>
+        <div class="wf wf-light" style="--wf-ac:#ff4a1c"><div class="wf-bar"><i></i><i></i><i></i><span class="wf-url">shaheemsalie-portfolio.netlify.app</span></div><div class="wf-body"><div class="wf-nav"><b>SS</b><span><i></i><i></i><i></i></span></div><div class="wf-h">Shaheem <em>Salie</em></div><div class="wf-p"><i></i><i></i></div><span class="wf-btn">VIEW WORK</span><div class="wf-tiles"><i></i><i></i><i></i></div></div></div>
       </a>
       <div class="web-info">
         <div class="web-kind">Portfolio website</div>
         <h3 class="web-name">My Portfolio (this site)</h3>
-        <p class="web-desc">A responsive brand and graphic design portfolio with a filterable work showcase, scroll animations and two switchable layouts.</p>
+        <p class="web-desc">A responsive brand and graphic design portfolio with a filterable work showcase, scroll animations and a 3D project carousel.</p>
         <div class="web-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
         <a class="web-link" href="https://shaheemsalie-portfolio.netlify.app/" target="_blank" rel="noopener">Visit live site <span aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in a new tab)</span></a>
       </div>
@@ -1562,8 +1598,8 @@
     <div class="tool-cell reveal reveal-d1"><svg aria-hidden="true" fill="currentColor" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.504 0c-.155 0-.315.008-.48.021-4.226.333-3.105 4.807-3.17 6.298-.076 1.092-.3 1.953-1.05 3.02-.885 1.051-2.127 2.75-2.716 4.521-.278.832-.41 1.684-.287 2.489a.424.424 0 00-.11.135c-.26.268-.45.6-.663.839-.199.199-.485.267-.797.4-.313.136-.658.269-.864.68-.09.189-.136.394-.132.602 0 .199.027.4.055.536.058.399.116.728.04.97-.249.68-.28 1.145-.106 1.484.174.334.535.47.94.601.81.2 1.91.135 2.774.6.926.466 1.866.67 2.616.47.526-.116.97-.464 1.208-.946.587-.003 1.23-.269 2.26-.334.699-.058 1.574.267 2.577.2.025.134.063.198.114.333l.003.003c.391.778 1.113 1.132 1.884 1.071.771-.06 1.592-.536 2.257-1.306.631-.765 1.683-1.084 2.378-1.503.348-.199.629-.469.649-.853.023-.4-.2-.811-.714-1.376v-.097l-.003-.003c-.17-.2-.25-.535-.338-.926-.085-.401-.182-.786-.492-1.046h-.003c-.059-.054-.123-.067-.188-.135a.357.357 0 00-.19-.064c.431-1.278.264-2.55-.173-3.694-.533-1.41-1.465-2.638-2.175-3.483-.796-1.005-1.576-1.957-1.56-3.368.026-2.152.236-6.133-3.544-6.139zm.529 3.405h.013c.213 0 .396.062.584.198.19.135.33.332.438.533.105.259.158.459.166.724 0-.02.006-.04.006-.06v.105a.086.086 0 01-.004-.021l-.004-.024a1.807 1.807 0 01-.15.706.953.953 0 01-.213.335.71.71 0 00-.088-.042c-.104-.045-.198-.064-.284-.133a1.312 1.312 0 00-.22-.066c.05-.06.146-.133.183-.198.053-.128.082-.264.088-.402v-.02a1.21 1.21 0 00-.061-.4c-.045-.134-.101-.2-.183-.333-.084-.066-.167-.132-.267-.132h-.016c-.093 0-.176.03-.262.132a.8.8 0 00-.205.334 1.18 1.18 0 00-.09.4v.019c.002.089.008.179.02.267-.193-.067-.438-.135-.607-.202a1.635 1.635 0 01-.018-.2v-.02a1.772 1.772 0 01.15-.768c.082-.22.232-.406.43-.533a.985.985 0 01.594-.2zm-2.962.059h.036c.142 0 .27.048.399.135.146.129.264.288.344.465.09.199.14.4.153.667v.004c.007.134.006.2-.002.266v.08c-.03.007-.056.018-.083.024-.152.055-.274.135-.393.2.012-.09.013-.18.003-.267v-.015c-.012-.133-.04-.2-.082-.333a.613.613 0 00-.166-.267.248.248 0 00-.183-.064h-.021c-.071.006-.13.04-.186.132a.552.552 0 00-.12.27.944.944 0 00-.023.33v.015c.012.135.037.2.08.334.046.134.098.2.166.268.01.009.02.018.034.024-.07.057-.117.07-.176.136a.304.304 0 01-.131.068 2.62 2.62 0 01-.275-.402 1.772 1.772 0 01-.155-.667 1.759 1.759 0 01.08-.668 1.43 1.43 0 01.283-.535c.128-.133.26-.2.418-.2zm1.37 1.706c.332 0 .733.065 1.216.399.293.2.523.269 1.052.468h.003c.255.136.405.266.478.399v-.131a.571.571 0 01.016.47c-.123.31-.516.643-1.063.842v.002c-.268.135-.501.333-.775.465-.276.135-.588.292-1.012.267a1.139 1.139 0 01-.448-.067 3.566 3.566 0 01-.322-.198c-.195-.135-.363-.332-.612-.465v-.005h-.005c-.4-.246-.616-.512-.686-.71-.07-.268-.005-.47.193-.6.224-.135.38-.271.483-.336.104-.074.143-.102.176-.131h.002v-.003c.169-.202.436-.47.839-.601.139-.036.294-.065.466-.065zm2.8 2.142c.358 1.417 1.196 3.475 1.735 4.473.286.534.855 1.659 1.102 3.024.156-.005.33.018.513.064.646-1.671-.546-3.467-1.089-3.966-.22-.2-.232-.335-.123-.335.59.534 1.365 1.572 1.646 2.757.13.535.16 1.104.021 1.67.067.028.135.06.205.067 1.032.534 1.413.938 1.23 1.537v-.043c-.06-.003-.12 0-.18 0h-.016c.151-.467-.182-.825-1.065-1.224-.915-.4-1.646-.336-1.77.465-.008.043-.013.066-.018.135-.068.023-.139.053-.209.064-.43.268-.662.669-.793 1.187-.13.533-.17 1.156-.205 1.869v.003c-.02.334-.17.838-.319 1.35-1.5 1.072-3.58 1.538-5.348.334a2.645 2.645 0 00-.402-.533 1.45 1.45 0 00-.275-.333c.182 0 .338-.03.465-.067a.615.615 0 00.314-.334c.108-.267 0-.697-.345-1.163-.345-.467-.931-.995-1.788-1.521-.63-.4-.986-.87-1.15-1.396-.165-.534-.143-1.085-.015-1.645.245-1.07.873-2.11 1.274-2.763.107-.065.037.135-.408.974-.396.751-1.14 2.497-.122 3.854a8.123 8.123 0 01.647-2.876c.564-1.278 1.743-3.504 1.836-5.268.048.036.217.135.289.202.218.133.38.333.59.465.21.201.477.335.876.335.039.003.075.006.11.006.412 0 .73-.134.997-.268.29-.134.52-.334.74-.4h.005c.467-.135.835-.402 1.044-.7zm2.185 8.958c.037.6.343 1.245.882 1.377.588.134 1.434-.333 1.791-.765l.211-.01c.315-.007.577.01.847.268l.003.003c.208.199.305.53.391.876.085.4.154.78.409 1.066.486.527.645.906.636 1.14l.003-.007v.018l-.003-.012c-.015.262-.185.396-.498.595-.63.401-1.746.712-2.457 1.57-.618.737-1.37 1.14-2.036 1.191-.664.053-1.237-.2-1.574-.898l-.005-.003c-.21-.4-.12-1.025.056-1.69.176-.668.428-1.344.463-1.897.037-.714.076-1.335.195-1.814.12-.465.308-.797.641-.984l.045-.022zm-10.814.049h.01c.053 0 .105.005.157.014.376.055.706.333 1.023.752l.91 1.664.003.003c.243.533.754 1.064 1.189 1.637.434.598.77 1.131.729 1.57v.006c-.057.744-.48 1.148-1.125 1.294-.645.135-1.52.002-2.395-.464-.968-.536-2.118-.469-2.857-.602-.369-.066-.61-.2-.723-.4-.11-.2-.113-.602.123-1.23v-.004l.002-.003c.117-.334.03-.752-.027-1.118-.055-.401-.083-.71.043-.94.16-.334.396-.4.69-.533.294-.135.64-.202.915-.47h.002v-.002c.256-.268.445-.601.668-.838.19-.201.38-.336.663-.336zm7.159-9.074c-.435.201-.945.535-1.488.535-.542 0-.97-.267-1.28-.466-.154-.134-.28-.268-.373-.335-.164-.134-.144-.333-.074-.333.109.016.129.134.199.2.096.066.215.2.36.333.292.2.68.467 1.167.467.485 0 1.053-.267 1.398-.466.195-.135.445-.334.648-.467.156-.136.149-.267.279-.267.128.016.034.134-.147.332a8.097 8.097 0 01-.69.468zm-1.082-1.583V5.64c-.006-.02.013-.042.029-.05.074-.043.18-.027.26.004.063 0 .16.067.15.135-.006.049-.085.066-.135.066-.055 0-.092-.043-.141-.068-.052-.018-.146-.008-.163-.065zm-.551 0c-.02.058-.113.049-.166.066-.047.025-.086.068-.14.068-.05 0-.13-.02-.136-.068-.01-.066.088-.133.15-.133.08-.031.184-.047.259-.005.019.009.036.03.03.05v.02h.003z"/></svg><span>Linux</span></div>
     <div class="tool-cell reveal reveal-d2"><svg aria-hidden="true" fill="currentColor" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.001,4.8c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 C13.666,10.618,15.027,12,18.001,12c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C16.337,6.182,14.976,4.8,12.001,4.8z M6.001,12c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 c1.177,1.194,2.538,2.576,5.512,2.576c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C10.337,13.382,8.976,12,6.001,12z"/></svg><span>Tailwind</span></div>
     <div class="tool-cell reveal reveal-d3"><svg aria-hidden="true" fill="currentColor" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z"/></svg><span>Figma</span></div>
-    <div class="tool-cell reveal reveal-d0"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="1.5" y="1.5" width="21" height="21" rx="4"/><text x="12" y="16.4" text-anchor="middle" font-family="Playfair Display,serif" font-weight="700" font-size="11" fill="currentColor" stroke="none">Ai</text></svg><span>Adobe</span></div>
-    <div class="tool-cell reveal reveal-d1"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="12" r="10.5"/><text x="12" y="16.8" text-anchor="middle" font-family="Playfair Display,serif" font-style="italic" font-weight="700" font-size="13" fill="currentColor" stroke="none">C</text></svg><span>Canva</span></div>
+    <div class="tool-cell reveal reveal-d0"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="1.5" y="1.5" width="21" height="21" rx="4"/><text x="12" y="16.4" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="11" fill="currentColor" stroke="none">Ai</text></svg><span>Adobe</span></div>
+    <div class="tool-cell reveal reveal-d1"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="12" r="10.5"/><text x="12" y="16.8" text-anchor="middle" font-family="Inter,sans-serif" font-style="italic" font-weight="700" font-size="13" fill="currentColor" stroke="none">C</text></svg><span>Canva</span></div>
     <div class="tool-cell reveal reveal-d2"><svg aria-hidden="true" fill="currentColor" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M16.405 5.501c-.115 0-.193.014-.274.033v.013h.014c.054.104.146.18.214.273.054.107.1.214.154.32l.014-.015c.094-.066.14-.172.14-.333-.04-.047-.046-.094-.08-.14-.04-.067-.126-.1-.18-.153zM5.77 18.695h-.927a50.854 50.854 0 00-.27-4.41h-.008l-1.41 4.41H2.45l-1.4-4.41h-.01a72.892 72.892 0 00-.195 4.41H0c.055-1.966.192-3.81.41-5.53h1.15l1.335 4.064h.008l1.347-4.064h1.095c.242 2.015.384 3.86.428 5.53zm4.017-4.08c-.378 2.045-.876 3.533-1.492 4.46-.482.716-1.01 1.073-1.583 1.073-.153 0-.34-.046-.566-.138v-.494c.11.017.24.026.386.026.268 0 .483-.075.647-.222.197-.18.295-.382.295-.605 0-.155-.077-.47-.23-.944L6.23 14.615h.91l.727 2.36c.164.536.233.91.205 1.123.4-1.064.678-2.227.835-3.483zm12.325 4.08h-2.63v-5.53h.885v4.85h1.745zm-3.32.135l-1.016-.5c.09-.076.177-.158.255-.25.433-.506.648-1.258.648-2.253 0-1.83-.718-2.746-2.155-2.746-.704 0-1.254.232-1.65.697-.43.508-.646 1.256-.646 2.245 0 .972.19 1.686.574 2.14.35.41.877.615 1.583.615.264 0 .506-.033.725-.098l1.325.772.36-.622zM15.5 17.588c-.225-.36-.337-.94-.337-1.736 0-1.393.424-2.09 1.27-2.09.443 0 .77.167.977.5.224.362.336.936.336 1.723 0 1.404-.424 2.108-1.27 2.108-.445 0-.77-.167-.978-.5zm-1.658-.425c0 .47-.172.856-.516 1.156-.344.3-.803.45-1.384.45-.543 0-1.064-.172-1.573-.515l.237-.476c.438.22.833.328 1.19.328.332 0 .593-.073.783-.22a.754.754 0 00.3-.615c0-.33-.23-.61-.648-.845-.388-.213-1.163-.657-1.163-.657-.422-.307-.632-.636-.632-1.177 0-.45.157-.81.47-1.085.315-.278.72-.415 1.22-.415.512 0 .98.136 1.4.41l-.213.476a2.726 2.726 0 00-1.064-.23c-.283 0-.502.068-.654.206a.685.685 0 00-.248.524c0 .328.234.61.666.85.393.215 1.187.67 1.187.67.433.305.648.63.648 1.168zm9.382-5.852c-.535-.014-.95.04-1.297.188-.1.04-.26.04-.274.167.055.053.063.14.11.214.08.134.218.313.346.407.14.11.28.216.427.31.26.16.555.255.81.416.145.094.293.213.44.313.073.05.12.14.214.172v-.02c-.046-.06-.06-.147-.105-.214-.067-.067-.134-.127-.2-.193a3.223 3.223 0 00-.695-.675c-.214-.146-.682-.35-.77-.595l-.013-.014c.146-.013.32-.066.46-.106.227-.06.435-.047.67-.106.106-.027.213-.06.32-.094v-.06c-.12-.12-.21-.283-.334-.395a8.867 8.867 0 00-1.104-.823c-.21-.134-.476-.22-.697-.334-.08-.04-.214-.06-.26-.127-.12-.146-.19-.34-.275-.514a17.69 17.69 0 01-.547-1.163c-.12-.262-.193-.523-.34-.763-.69-1.137-1.437-1.826-2.586-2.5-.247-.14-.543-.2-.856-.274-.167-.008-.334-.02-.5-.027-.11-.047-.216-.174-.31-.235-.38-.24-1.364-.76-1.644-.072-.18.434.267.862.422 1.082.115.153.26.328.34.5.047.116.06.235.107.356.106.294.207.622.347.897.073.14.153.287.247.413.054.073.146.107.167.227-.094.136-.1.334-.154.5-.24.757-.146 1.693.194 2.25.107.166.362.534.703.393.3-.12.234-.5.32-.835.02-.08.007-.133.048-.187v.015c.094.188.188.367.274.555.206.328.566.668.867.895.16.12.287.328.487.402v-.02h-.015c-.043-.058-.1-.086-.154-.133a3.445 3.445 0 01-.35-.4 8.76 8.76 0 01-.747-1.218c-.11-.21-.202-.436-.29-.643-.04-.08-.04-.2-.107-.24-.1.146-.247.273-.32.453-.127.288-.14.642-.188 1.01-.027.007-.014 0-.027.014-.214-.052-.287-.274-.367-.46-.2-.475-.233-1.238-.06-1.785.047-.14.247-.582.167-.716-.042-.127-.174-.2-.247-.303a2.478 2.478 0 01-.24-.427c-.16-.374-.24-.788-.414-1.162-.08-.173-.22-.354-.334-.513-.127-.18-.267-.307-.368-.52-.033-.073-.08-.194-.027-.274.014-.054.042-.075.094-.09.088-.072.335.022.422.062.247.1.455.194.662.334.094.066.195.193.315.226h.14c.214.047.455.014.655.073.355.114.675.28.962.46a5.953 5.953 0 012.085 2.286c.08.154.115.295.188.455.14.33.313.663.455.982.14.315.275.636.476.897.1.14.502.213.682.286.133.06.34.115.46.188.23.14.454.3.67.454.11.076.443.243.463.378z"/></svg><span>MySQL</span></div>
     <div class="tool-cell reveal reveal-d3"><svg aria-hidden="true" fill="currentColor" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21.469 6.825c.84 1.537 1.318 3.3 1.318 5.175 0 3.979-2.156 7.456-5.363 9.325l3.295-9.527c.615-1.54.82-2.771.82-3.864 0-.405-.026-.78-.07-1.11m-7.981.105c.647-.03 1.232-.105 1.232-.105.582-.075.514-.93-.067-.899 0 0-1.755.135-2.88.135-1.064 0-2.85-.15-2.85-.15-.585-.03-.661.855-.075.885 0 0 .54.061 1.125.09l1.68 4.605-2.37 7.08L5.354 6.9c.649-.03 1.234-.1 1.234-.1.585-.075.516-.93-.065-.896 0 0-1.746.138-2.874.138-.2 0-.438-.008-.69-.015C4.911 3.15 8.235 1.215 12 1.215c2.809 0 5.365 1.072 7.286 2.833-.046-.003-.091-.009-.141-.009-1.06 0-1.812.923-1.812 1.914 0 .89.513 1.643 1.06 2.531.411.72.89 1.643.89 2.977 0 .915-.354 1.994-.821 3.479l-1.075 3.585-3.9-11.61.001.014zM12 22.784c-1.059 0-2.081-.153-3.048-.437l3.237-9.406 3.315 9.087c.024.053.05.101.078.149-1.12.393-2.325.609-3.582.609M1.211 12c0-1.564.336-3.05.935-4.39L7.29 21.709C3.694 19.96 1.212 16.271 1.211 12M12 0C5.385 0 0 5.385 0 12s5.385 12 12 12 12-5.385 12-12S18.615 0 12 0"/></svg><span>WordPress</span></div>
   </div>
@@ -1599,11 +1635,6 @@
 <footer>
   <div class="footer-logo">SS</div>
   <div class="footer-copy">© 2026 Shaheem Salie · Brand &amp; Graphic Designer</div>
-  <div class="footer-links">
-    <a href="#">LinkedIn</a>
-    <a href="#">Dribbble</a>
-    <a href="#">GitHub</a>
-  </div>
 </footer>
 
 <dialog class="artwork-dialog" id="artworkDialog" aria-labelledby="artworkTitle">
@@ -1620,22 +1651,26 @@
   /* ── CUSTOM CURSOR ── */
   const cur = document.getElementById('cursor');
   const ring = document.getElementById('cursorRing');
-  if (cur && ring) {
-    let mx=0,my=0,rx=0,ry=0;
-    document.addEventListener('mousemove',e=>{
-      mx=e.clientX; my=e.clientY;
-      cur.style.left=mx+'px'; cur.style.top=my+'px';
-    });
-    (function animRing(){
-      rx+=(mx-rx)*.12; ry+=(my-ry)*.12;
-      ring.style.left=rx+'px'; ring.style.top=ry+'px';
-      requestAnimationFrame(animRing);
-    })();
-    document.querySelectorAll('a,button,.work-card').forEach(el=>{
-      el.addEventListener('mouseenter',()=>{cur.classList.add('hover');ring.classList.add('hover');});
-      el.addEventListener('mouseleave',()=>{cur.classList.remove('hover');ring.classList.remove('hover');});
-    });
-  }
+if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  let mx = 0, my = 0, rx = 0, ry = 0, on = false;
+  const page = document.documentElement;
+  page.classList.add('has-cursor');
+  document.addEventListener('mousemove', (e) => {
+    mx = e.clientX; my = e.clientY;
+    if (!on) { on = true; rx = mx; ry = my; }
+    cur.style.left = mx + 'px'; cur.style.top = my + 'px';
+    const el = e.target.closest ? e.target : document.body;
+    page.classList.toggle('cursor-on', !el.closest('input, textarea, dialog'));
+    const over = !!el.closest('a, button, [data-card], .work-card');
+    cur.classList.toggle('hover', over); ring.classList.toggle('hover', over);
+  });
+  page.addEventListener('mouseleave', () => { page.classList.remove('cursor-on'); on = false; });
+  (function follow() {
+    rx += (mx - rx) * 0.16; ry += (my - ry) * 0.16;
+    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+    requestAnimationFrame(follow);
+  })();
+}
 
   /* Mobile navigation */
   const hamburger = document.getElementById('hamburger');
@@ -1738,29 +1773,6 @@
   },{passive:true});
 </script>
 
-<script>
-(function(){
-  var root=document.documentElement,b=document.getElementById('themeToggle'),l=document.getElementById('themeLabel');
-  function apply(d){
-    if(d==='studio') root.setAttribute('data-design','studio'); else root.removeAttribute('data-design');
-    b.setAttribute('aria-pressed', d==='studio'); l.textContent = d==='studio' ? 'Classic layout' : 'Studio layout';
-    var m=document.querySelector('meta[name="theme-color"]'); if(!m){m=document.createElement('meta');m.name='theme-color';document.head.appendChild(m);}
-    m.content = d==='studio' ? '#efece5' : '#000000';
-  }
-  var saved=null; try{ saved=localStorage.getItem('ss-design'); }catch(e){}
-  apply(saved==='studio' ? 'studio' : 'classic');
-  b.addEventListener('click',function(){
-    var next = root.getAttribute('data-design')==='studio' ? 'classic' : 'studio';
-    root.classList.add('switching');
-    setTimeout(function(){
-      apply(next); try{ localStorage.setItem('ss-design',next); }catch(e){}
-      window.scrollTo(0,0);
-      if(window.__decodeHero) window.__decodeHero(true);
-      requestAnimationFrame(function(){ root.classList.remove('switching'); });
-    },190);
-  });
-})();
-</script>
 <script>
 (function(){
   var f=document.getElementById('contactForm'); if(!f) return;
